@@ -33,3 +33,4 @@ Migrations live in `supabase/migrations`. Use the Supabase CLI to link a project
 Connect this GitHub repository to Vercel and select `main` as the production branch. Add the three environment variables above to the appropriate Vercel environments. Preview deployments must use a non-production Supabase project or isolated data.
 
 No Vercel project or Supabase project is provisioned by committing this source code. Those account-level connections require the project owner's authorization.
+
