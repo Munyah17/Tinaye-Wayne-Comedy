@@ -77,7 +77,7 @@ export default function HomePage() {
         <section className="watch-banner">
           <div className="watch-banner-art" aria-hidden="true" />
           <div className="watch-banner-copy">
-            <span className="section-eyebrow">THE FUN DOESN'T STOP HERE</span>
+            <span className="section-eyebrow">THE FUN DOESN&apos;T STOP HERE</span>
             <h2>Make room for<br /><span>another laugh.</span></h2>
             <p>There’s always something worth watching. Explore the library and find your next favourite.</p>
             <Link href="/watch" className="stream-button stream-button-primary">Browse the library <span>→</span></Link>
