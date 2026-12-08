@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import "../dashboard.css";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -43,7 +44,7 @@ export default function SignInPage() {
   }
 
   return (
-    <main className="auth-page">
+    <div className="auth-page">
       <div className="auth-panel">
         <Link className="auth-back" href="/">← Back to the show</Link>
         <span className="eyebrow"><span /> YOUR TINAYE WAYNE ACCOUNT</span>
