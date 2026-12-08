@@ -18,7 +18,7 @@ const rails = [
     items: [
       { title: "Tinaye Wayne", detail: "The face of the channel", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=85", href: "/comedians", tone: "blue" },
       { title: "New perspectives", detail: "Fresh voices. Fresh laughs.", image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85", href: "/comedians", tone: "violet" },
-      { title: "The comedy scene", detail: "What's happening off stage.", image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=85", href: "/stories", tone: "cyan" },
+      { title: "The comedy scene", detail: "What’s happening off stage.", image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=85", href: "/stories", tone: "cyan" },
       { title: "Watch together", detail: "Live comedy experiences.", image: "https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=700&q=85", href: "/live", tone: "slate" },
     ],
   },
@@ -32,9 +32,9 @@ export default function HomePage() {
         <div className="stream-hero-shade" aria-hidden="true" />
         <div className="stream-hero-content">
           <span className="hero-eyebrow"><span className="hero-eyebrow-line" /> TINAYE WAYNE COMEDY</span>
-          <p className="hero-kicker">YOUR NEXT FAVOURITE LAUGH STARTS HERE</p>
-          <h1>Press play.<br /><span>Leave the stress.</span></h1>
-          <p className="stream-hero-copy">A home for Zimbabwean comedy. Settle in for stand-up, sketches, short videos and the personalities behind the punchlines.</p>
+          <p className="hero-kicker">A BETTER KIND OF SCREEN TIME</p>
+          <h1>Find your next<br /><span>good laugh.</span></h1>
+          <p className="stream-hero-copy">Your front-row seat to Zimbabwean comedy. Discover stand-up, sketches, short videos and the voices making us laugh.</p>
           <div className="stream-hero-actions">
             <Link className="stream-button stream-button-primary" href="/watch"><span>▶</span> Start watching</Link>
             <Link className="stream-button stream-button-secondary" href="/comedians">Explore comedians</Link>
@@ -48,10 +48,10 @@ export default function HomePage() {
       <div className="stream-content">
         <section className="continue-section">
           <div className="section-heading">
-            <div><span className="section-eyebrow">WELCOME TO YOUR HAPPY PLACE</span><h2>Good to have you here.</h2></div>
+            <div><span className="section-eyebrow">THE HOME OF ZIMBABWEAN COMEDY</span><h2>Comedy, without the fuss.</h2></div>
             <Link href="/watch" className="section-link">Explore all comedy <span>→</span></Link>
           </div>
-          <p className="welcome-copy">Pick a lane, find a favourite, and let the good times roll.</p>
+          <p className="welcome-copy">Fresh voices, familiar faces and something worth watching whenever you need a break.</p>
         </section>
 
         {rails.map((rail, index) => (
@@ -78,12 +78,12 @@ export default function HomePage() {
           <div className="watch-banner-art" aria-hidden="true" />
           <div className="watch-banner-copy">
             <span className="section-eyebrow">THE FUN DOESN'T STOP HERE</span>
-            <h2>One more video.<br /><span>Okay, maybe two.</span></h2>
-            <p>There is always another laugh around the corner. Find your next watch in the comedy library.</p>
+            <h2>Make room for<br /><span>another laugh.</span></h2>
+            <p>There’s always something worth watching. Explore the library and find your next favourite.</p>
             <Link href="/watch" className="stream-button stream-button-primary">Browse the library <span>→</span></Link>
           </div>
         </section>
-        <div className="stream-signoff">A little more laughter looks good on you. <span>♥</span></div>
+        <div className="stream-signoff">A little more laughter looks good on everyone. <span>♥</span></div>
       </div>
     </div>
   );
