@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 
-export const dynamic = "force-dynamic";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { SignOutButton } from "@/components/sign-out-button";
 import "../dashboard.css";
+
+export const dynamic = "force-dynamic";
 
 const links = [
   { href: "/account", label: "Overview", mark: "↗" },
