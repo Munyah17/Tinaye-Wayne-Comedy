@@ -1,40 +1,90 @@
 import Link from "next/link";
 
-const collections = [
-  { eyebrow:"START HERE", title:"The comedy channel", description:"Stand-up, sketches and the moments worth replaying.", href:"/watch", image:"https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=1100&q=85", wide:true },
-  { eyebrow:"UP CLOSE", title:"Meet the comedians", description:"The voices, faces and personalities behind the laughs.", href:"/comedians", image:"https://images.unsplash.com/photo-1527224857830-43a7acc85260?auto=format&fit=crop&w=900&q=85" },
-  { eyebrow:"OFF STAGE", title:"Stories from the scene", description:"Interviews, backstage moments and more.", href:"/stories", image:"https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=900&q=85" },
-];
-const links = [
-  {label:"Watch comedy",detail:"Stand-up & sketches",href:"/watch",icon:"▶"},
-  {label:"Live experiences",detail:"Watch it happen live",href:"/live",icon:"●"},
-  {label:"Upcoming events",detail:"Find your next show",href:"/events",icon:"✳"},
-  {label:"The comedians",detail:"Meet the line-up",href:"/comedians",icon:"✦"},
+const rails = [
+  {
+    title: "Find your kind of funny",
+    subtitle: "A little something for every mood",
+    items: [
+      { title: "Stand-up", detail: "One mic. No filter.", image: "https://images.unsplash.com/photo-1527224857830-43a7acc85260?auto=format&fit=crop&w=700&q=85", href: "/watch", tone: "blue" },
+      { title: "Sketch comedy", detail: "Short scenes, big laughs.", image: "https://images.unsplash.com/photo-1598387993281-cecf8b71a8f8?auto=format&fit=crop&w=700&q=85", href: "/watch", tone: "violet" },
+      { title: "Comedy shorts", detail: "Quick laughs, anytime.", image: "https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=700&q=85", href: "/watch", tone: "cyan" },
+      { title: "The people", detail: "Meet the funny ones.", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=85", href: "/comedians", tone: "slate" },
+      { title: "Behind the scenes", detail: "The stories between takes.", image: "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=700&q=85", href: "/stories", tone: "blue" },
+    ],
+  },
+  {
+    title: "Explore the comedy world",
+    subtitle: "More from Tinaye Wayne and friends",
+    items: [
+      { title: "Tinaye Wayne", detail: "The face of the channel", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=85", href: "/comedians", tone: "blue" },
+      { title: "New perspectives", detail: "Fresh voices. Fresh laughs.", image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85", href: "/comedians", tone: "violet" },
+      { title: "The comedy scene", detail: "What's happening off stage.", image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=85", href: "/stories", tone: "cyan" },
+      { title: "Watch together", detail: "Live comedy experiences.", image: "https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=700&q=85", href: "/live", tone: "slate" },
+    ],
+  },
 ];
 
 export default function HomePage() {
-  return <div className="stream-home">
-    <section className="stream-hero">
-      <div className="stream-hero-image" aria-hidden="true" /><div className="stream-hero-shade" aria-hidden="true" />
-      <div className="stream-hero-content">
-        <div className="stream-kicker"><span className="live-dot" /> THE HOME OF ZIMBABWEAN COMEDY</div>
-        <p className="stream-overline">TINAYE WAYNE PRESENTS</p>
-        <h1>Good comedy.<br/><em>Great company.</em></h1>
-        <p className="stream-hero-copy">Your front-row seat to Zimbabwean comedy. Discover the shows, the stories and the people making everyone laugh.</p>
-        <div className="stream-hero-actions"><Link className="stream-button stream-button-light" href="/watch"><span>▶</span> Explore comedy</Link><Link className="stream-button stream-button-glass" href="/events">Upcoming shows <span>↗</span></Link></div>
-        <div className="stream-hero-meta"><span>ORIGINALS</span><i/><span>LIVE SHOWS</span><i/><span>COMEDY CULTURE</span></div>
+  return (
+    <div className="stream-home">
+      <section className="stream-hero">
+        <div className="stream-hero-image" aria-hidden="true" />
+        <div className="stream-hero-shade" aria-hidden="true" />
+        <div className="stream-hero-content">
+          <span className="hero-eyebrow"><span className="hero-eyebrow-line" /> TINAYE WAYNE COMEDY</span>
+          <p className="hero-kicker">YOUR NEXT FAVOURITE LAUGH STARTS HERE</p>
+          <h1>Press play.<br /><span>Leave the stress.</span></h1>
+          <p className="stream-hero-copy">A home for Zimbabwean comedy. Settle in for stand-up, sketches, short videos and the personalities behind the punchlines.</p>
+          <div className="stream-hero-actions">
+            <Link className="stream-button stream-button-primary" href="/watch"><span>▶</span> Start watching</Link>
+            <Link className="stream-button stream-button-secondary" href="/comedians">Explore comedians</Link>
+          </div>
+          <div className="hero-footnote"><span className="hero-footnote-dot" /> MADE FOR THE LOVE OF A GOOD LAUGH</div>
+        </div>
+        <div className="hero-pagination"><span className="is-active" /><span /><span /><span /></div>
+        <div className="hero-bottom-fade" />
+      </section>
+
+      <div className="stream-content">
+        <section className="continue-section">
+          <div className="section-heading">
+            <div><span className="section-eyebrow">WELCOME TO YOUR HAPPY PLACE</span><h2>Good to have you here.</h2></div>
+            <Link href="/watch" className="section-link">Explore all comedy <span>→</span></Link>
+          </div>
+          <p className="welcome-copy">Pick a lane, find a favourite, and let the good times roll.</p>
+        </section>
+
+        {rails.map((rail, index) => (
+          <section className="content-rail" key={rail.title}>
+            <div className="section-heading rail-heading">
+              <div><h2>{rail.title}</h2><p>{rail.subtitle}</p></div>
+              <Link href={index === 0 ? "/watch" : "/comedians"} className="section-link">See all <span>→</span></Link>
+            </div>
+            <div className="rail-track">
+              {rail.items.map((item, itemIndex) => (
+                <Link href={item.href} className="media-card" key={item.title}>
+                  <div className={`media-art media-art-${item.tone}`} style={{ backgroundImage: `url("${item.image}")` }}>
+                    <span className="media-number">0{itemIndex + 1}</span>
+                    <span className="media-play">▶</span>
+                  </div>
+                  <div className="media-info"><h3>{item.title}</h3><p>{item.detail}</p></div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ))}
+
+        <section className="watch-banner">
+          <div className="watch-banner-art" aria-hidden="true" />
+          <div className="watch-banner-copy">
+            <span className="section-eyebrow">THE FUN DOESN'T STOP HERE</span>
+            <h2>One more video.<br /><span>Okay, maybe two.</span></h2>
+            <p>There is always another laugh around the corner. Find your next watch in the comedy library.</p>
+            <Link href="/watch" className="stream-button stream-button-primary">Browse the library <span>→</span></Link>
+          </div>
+        </section>
+        <div className="stream-signoff">A little more laughter looks good on you. <span>♥</span></div>
       </div>
-      <div className="hero-side-note">HARARE · ZIMBABWE · EVERYWHERE</div><div className="hero-scroll-cue"><span/> SCROLL TO EXPLORE</div>
-    </section>
-    <section className="stream-section quick-section">
-      <div className="stream-section-heading"><div><span className="stream-label">PICK YOUR MOOD</span><h2>Where do you want to go?</h2></div></div>
-      <div className="quick-grid">{links.map(item=><Link className="quick-tile" href={item.href} key={item.href}><span className="quick-icon">{item.icon}</span><span className="quick-copy"><strong>{item.label}</strong><small>{item.detail}</small></span><span className="quick-arrow">↗</span></Link>)}</div>
-    </section>
-    <section className="stream-section featured-section">
-      <div className="stream-section-heading"><div><span className="stream-label">THE TINAYE WAYNE UNIVERSE</span><h2>More to make you laugh.</h2></div><Link className="stream-view-all" href="/watch">Explore all <span>↗</span></Link></div>
-      <div className="collection-grid">{collections.map((item,index)=><Link className={`collection-card ${item.wide?"collection-wide":""}`} href={item.href} key={item.href}><div className="collection-image" style={{backgroundImage:`url("${item.image}")`}}/><div className="collection-overlay"/><div className="collection-index">0{index+1}</div><div className="collection-content"><span>{item.eyebrow}</span><h3>{item.title}</h3><p>{item.description}</p><b>Discover <i>↗</i></b></div></Link>)}</div>
-    </section>
-    <section className="stream-event-banner"><div className="event-banner-art" aria-hidden="true"/><div className="event-banner-content"><span className="stream-label">NOT JUST A SCREEN EXPERIENCE</span><h2>The best laughs<br/>happen <em>together.</em></h2><p>Find your people, feel the room and be part of the next live Tinaye Wayne experience.</p><Link className="stream-button stream-button-light" href="/events">Find a live show <span>↗</span></Link></div><span className="event-banner-stamp">LIVE<br/> & LOUD</span></section>
-    <section className="stream-bottom-note"><span className="stream-label">FROM HARARE, WITH LAUGHTER</span><p>Zimbabwean comedy.<br/><em>For everyone, everywhere.</em></p></section>
-  </div>;
+    </div>
+  );
 }
