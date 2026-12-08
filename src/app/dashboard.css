@@ -134,3 +134,15 @@
   .auth-back { margin-bottom: 35px; }
   .auth-aside { display: none; }
 }
+
+.profile-editor { margin-bottom: 24px; padding: 23px; display: grid; grid-template-columns: minmax(0,1fr) minmax(180px,260px) auto; align-items: end; gap: 16px; border: 1px solid var(--line); background: #151513; }
+.profile-editor h2 { margin: 7px 0 5px; font-family: Georgia,"Times New Roman",serif; font-size: 23px; font-weight: 400; }
+.profile-editor p { margin: 0; color: #8e877e; font-size: 10px; line-height: 1.6; }
+.profile-editor label { display: grid; gap: 7px; color: #c7bfb4; font-size: 9px; }
+.profile-editor input { width: 100%; min-height: 42px; padding: 0 11px; border: 1px solid rgba(244,240,233,.16); outline: none; background: #10100f; color: #f4f0e9; font: inherit; font-size: 11px; }
+.profile-editor input:focus { border-color: var(--accent); }
+.profile-editor button { min-height: 42px; border: 0; cursor: pointer; }
+.profile-editor button:disabled { opacity: .45; cursor: default; }
+.profile-notice { grid-column: 1 / -1; color: #b8d0ad !important; }
+.profile-notice-error { color: #e2a296 !important; }
+@media (max-width:760px) { .profile-editor { grid-template-columns: 1fr; padding: 19px; } .profile-notice { grid-column: auto; } }
