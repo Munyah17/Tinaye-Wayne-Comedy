@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import "../dashboard.css";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
@@ -16,7 +16,7 @@ export default function SignInPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true); setError(""); setMessage("");
     try {
@@ -65,6 +65,6 @@ export default function SignInPage() {
         <p className="auth-footnote">By continuing, you agree to use this platform responsibly. Account access is secured by Supabase.</p>
       </div>
       <aside className="auth-aside"><span className="eyebrow">FROM HARARE, WITH LAUGHTER</span><p>Stay close to<br /><em>the punchline.</em></p><span className="auth-aside-mark">TW</span></aside>
-    </main>
+    </div>
   );
 }
