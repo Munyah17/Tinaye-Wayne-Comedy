@@ -32,3 +32,10 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      - name: Install mobile dependencies
+        working-directory: apps/mobile
+        run: npm install
+      - name: Type check mobile app
+        working-directory: apps/mobile
+        run: npm run typecheck
