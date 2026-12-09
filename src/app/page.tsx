@@ -1,28 +1,81 @@
 import Link from "next/link";
 
-const rails = [
+const sections = [
   {
-    title: "Find your kind of funny",
-    subtitle: "A little something for every mood",
+    id: "films",
+    eyebrow: "FEATURED COLLECTION",
+    title: "Films & specials",
+    description: "Longer stories, full-length performances and special releases.",
+    layout: "feature-grid",
     items: [
-      { title: "Stand-up", detail: "One mic. No filter.", image: "https://images.unsplash.com/photo-1527224857830-43a7acc85260?auto=format&fit=crop&w=700&q=85", href: "/watch", tone: "blue" },
-      { title: "Sketch comedy", detail: "Short scenes, big laughs.", image: "https://images.unsplash.com/photo-1598387993281-cecf8b71a8f8?auto=format&fit=crop&w=700&q=85", href: "/watch", tone: "violet" },
-      { title: "Comedy shorts", detail: "Quick laughs, anytime.", image: "https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=700&q=85", href: "/watch", tone: "cyan" },
-      { title: "The people", detail: "Meet the funny ones.", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=85", href: "/comedians", tone: "slate" },
-      { title: "Behind the scenes", detail: "The stories between takes.", image: "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=700&q=85", href: "/stories", tone: "blue" },
+      { title: "Original films", detail: "Stories made to be watched all at once", image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=85", href: "/films", tag: "FILMS" },
+      { title: "Stand-up specials", detail: "The full set. The whole experience.", image: "https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1000&q=85", href: "/watch", tag: "SPECIALS" },
+      { title: "Premieres", detail: "New releases and first looks", image: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1000&q=85", href: "/watch", tag: "NEW RELEASES" },
+      { title: "Documentary & stories", detail: "Real people. Unscripted moments.", image: "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1000&q=85", href: "/stories", tag: "STORIES" },
     ],
   },
   {
-    title: "Explore the comedy world",
-    subtitle: "More from Tinaye Wayne and friends",
+    id: "series",
+    eyebrow: "YOUR NEXT BINGE",
+    title: "Series worth settling into",
+    description: "Sitcoms, recurring characters and stories that keep going.",
+    layout: "poster-grid",
     items: [
-      { title: "Tinaye Wayne", detail: "The face of the channel", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=85", href: "/comedians", tone: "blue" },
-      { title: "New perspectives", detail: "Fresh voices. Fresh laughs.", image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85", href: "/comedians", tone: "violet" },
-      { title: "The comedy scene", detail: "What’s happening off stage.", image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=85", href: "/stories", tone: "cyan" },
-      { title: "Watch together", detail: "Live comedy experiences.", image: "https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=700&q=85", href: "/live", tone: "slate" },
+      { title: "Sitcoms", detail: "Episodes, characters and running jokes", image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=85", href: "/series", tag: "SERIES" },
+      { title: "Mini-series", detail: "A complete story in a few episodes", image: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=85", href: "/series", tag: "MINI-SERIES" },
+      { title: "Sketch shows", detail: "Different scenes, familiar faces", image: "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=800&q=85", href: "/series", tag: "SKETCH SHOWS" },
+      { title: "Coming soon", detail: "See what creators are preparing", image: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=85", href: "/series", tag: "UP NEXT" },
+    ],
+  },
+  {
+    id: "shorts",
+    eyebrow: "A QUICK BREAK",
+    title: "Shorts, skits & quick stories",
+    description: "Short-form scenes and bite-sized stories for the in-between moments.",
+    layout: "short-grid",
+    items: [
+      { title: "Quick skits", detail: "Short drama. Sharp punchlines.", image: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=85", href: "/shorts", tag: "SKITS" },
+      { title: "The everyday", detail: "Life has material", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=85", href: "/shorts", tag: "SHORTS" },
+      { title: "Behind the scenes", detail: "What happens between takes", image: "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=800&q=85", href: "/stories", tag: "EXTRAS" },
+      { title: "Fresh clips", detail: "New moments to discover", image: "https://images.unsplash.com/photo-1527224857830-43a7acc85260?auto=format&fit=crop&w=800&q=85", href: "/shorts", tag: "LATEST" },
+    ],
+  },
+  {
+    id: "creators",
+    eyebrow: "MEET THE MAKERS",
+    title: "People to keep an eye on",
+    description: "Discover the performers, filmmakers and creators behind the releases.",
+    layout: "creator-grid",
+    items: [
+      { title: "Performers", detail: "On stage and on screen", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=85", href: "/comedians", tag: "CREATORS" },
+      { title: "New voices", detail: "Discover someone new", image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85", href: "/comedians", tag: "DISCOVER" },
+      { title: "The teams", detail: "Writers, directors and crews", image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=85", href: "/comedians", tag: "BEHIND IT" },
+      { title: "Tinaye Wayne", detail: "Featured creator", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=85", href: "/comedians", tag: "FEATURED" },
     ],
   },
 ];
+
+function CollectionSection({ section, index }: { section: (typeof sections)[number]; index: number }) {
+  return (
+    <section className={`discovery-section discovery-${section.layout}`}>
+      <div className="discovery-heading">
+        <div><span className="section-eyebrow">{section.eyebrow}</span><h2>{section.title}</h2><p>{section.description}</p></div>
+        <Link href={section.id === "films" ? "/films" : section.id === "series" ? "/series" : section.id === "shorts" ? "/shorts" : "/watch"} className="section-link">Explore <span>→</span></Link>
+      </div>
+      <div className="discovery-grid">
+        {section.items.map((item, itemIndex) => (
+          <Link href={item.href} className="discovery-card" key={item.title}>
+            <div className="discovery-image" style={{ backgroundImage: `url("${item.image}")` }}>
+              <span className="discovery-tag">{item.tag}</span>
+              <span className="discovery-play" aria-hidden="true">▶</span>
+            </div>
+            <div className="discovery-card-copy"><h3>{item.title}</h3><p>{item.detail}</p></div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export default function HomePage() {
   return (
@@ -31,59 +84,52 @@ export default function HomePage() {
         <div className="stream-hero-image" aria-hidden="true" />
         <div className="stream-hero-shade" aria-hidden="true" />
         <div className="stream-hero-content">
-          <span className="hero-eyebrow"><span className="hero-eyebrow-line" /> TINAYE WAYNE COMEDY</span>
+          <span className="hero-eyebrow"><span className="hero-eyebrow-line" /> TINAYE WAYNE</span>
           <p className="hero-kicker">A BETTER KIND OF SCREEN TIME</p>
           <h1>Find your next<br /><span>good laugh.</span></h1>
-          <p className="stream-hero-copy">Your front-row seat to Zimbabwean comedy. Discover stand-up, sketches, short videos and the voices making us laugh.</p>
+          <p className="stream-hero-copy">Films, series, short stories and live experiences from Zimbabwean creators. Find something worth your time.</p>
           <div className="stream-hero-actions">
             <Link className="stream-button stream-button-primary" href="/watch"><span>▶</span> Start watching</Link>
-            <Link className="stream-button stream-button-secondary" href="/comedians">Explore comedians</Link>
+            <Link className="stream-button stream-button-secondary" href="/live">Watch live</Link>
           </div>
-          <div className="hero-footnote"><span className="hero-footnote-dot" /> MADE FOR THE LOVE OF A GOOD LAUGH</div>
+          <div className="hero-footnote"><span className="hero-footnote-dot" /> STORIES MADE TO BE SHARED</div>
         </div>
         <div className="hero-pagination"><span className="is-active" /><span /><span /><span /></div>
         <div className="hero-bottom-fade" />
       </section>
 
       <div className="stream-content">
-        <section className="continue-section">
-          <div className="section-heading">
-            <div><span className="section-eyebrow">THE HOME OF ZIMBABWEAN COMEDY</span><h2>Comedy, without the fuss.</h2></div>
-            <Link href="/watch" className="section-link">Explore all comedy <span>→</span></Link>
-          </div>
-          <p className="welcome-copy">Fresh voices, familiar faces and something worth watching whenever you need a break.</p>
+        <section className="welcome-strip">
+          <div><span className="section-eyebrow">WELCOME IN</span><h2>Something for every screen.</h2><p>Settle in with a film, follow a series, catch a quick skit or join a live broadcast.</p></div>
+          <Link href="/watch" className="section-link">Browse everything <span>→</span></Link>
         </section>
 
-        {rails.map((rail, index) => (
-          <section className="content-rail" key={rail.title}>
-            <div className="section-heading rail-heading">
-              <div><h2>{rail.title}</h2><p>{rail.subtitle}</p></div>
-              <Link href={index === 0 ? "/watch" : "/comedians"} className="section-link">See all <span>→</span></Link>
-            </div>
-            <div className="rail-track">
-              {rail.items.map((item, itemIndex) => (
-                <Link href={item.href} className="media-card" key={item.title}>
-                  <div className={`media-art media-art-${item.tone}`} style={{ backgroundImage: `url("${item.image}")` }}>
-                    <span className="media-number">0{itemIndex + 1}</span>
-                    <span className="media-play">▶</span>
-                  </div>
-                  <div className="media-info"><h3>{item.title}</h3><p>{item.detail}</p></div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        ))}
-
-        <section className="watch-banner">
-          <div className="watch-banner-art" aria-hidden="true" />
-          <div className="watch-banner-copy">
-            <span className="section-eyebrow">THE FUN DOESN&apos;T STOP HERE</span>
-            <h2>Make room for<br /><span>another laugh.</span></h2>
-            <p>There’s always something worth watching. Explore the library and find your next favourite.</p>
-            <Link href="/watch" className="stream-button stream-button-primary">Browse the library <span>→</span></Link>
+        <CollectionSection section={sections[0]} index={0} />
+        <section className="live-feature">
+          <div className="live-feature-image" aria-hidden="true" />
+          <div className="live-feature-copy">
+            <span className="live-pill"><i /> LIVE & ONLINE</span>
+            <h2>Front row seats.<br /><span>From wherever you are.</span></h2>
+            <p>Join a live performance from home, another city or another country. Watch in real time without needing to be in the room.</p>
+            <div className="live-feature-actions"><Link href="/live" className="stream-button stream-button-primary">Explore live streams <span>→</span></Link><span className="live-note">In-person events too</span></div>
           </div>
         </section>
-        <div className="stream-signoff">A little more laughter looks good on everyone. <span>♥</span></div>
+        <CollectionSection section={sections[1]} index={1} />
+        <CollectionSection section={sections[2]} index={2} />
+        <section className="creator-callout">
+          <div><span className="section-eyebrow">HAVE SOMETHING TO SHARE?</span><h2>Your story belongs<br />on this screen.</h2><p>Films, episodes, skits and live shows — a home for every format.</p></div>
+          <Link href="/account" className="creator-callout-link">Explore creator access <span>↗</span></Link>
+        </section>
+        <CollectionSection section={sections[3]} index={3} />
+        <section className="format-section">
+          <div className="discovery-heading"><div><span className="section-eyebrow">HOW DO YOU WANT TO WATCH?</span><h2>Choose your format</h2><p>Pick a format and find something that fits the moment.</p></div></div>
+          <div className="format-grid">
+            <Link href="/films"><span>01</span><strong>Films</strong><small>Full-length stories</small><b>↗</b></Link>
+            <Link href="/series"><span>02</span><strong>Series</strong><small>Sitcoms & episodes</small><b>↗</b></Link>
+            <Link href="/shorts"><span>03</span><strong>Shorts</strong><small>Skits & quick stories</small><b>↗</b></Link>
+            <Link href="/live"><span>04</span><strong>Live</strong><small>Watch from anywhere</small><b>↗</b></Link>
+          </div>
+        </section>
       </div>
     </div>
   );
