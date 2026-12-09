@@ -86,7 +86,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .stream-button-light{background:#2868d7;color:#fff;box-shadow:0 7px 18px rgba(40,104,215,.18)}.stream-button-light:hover{background:#1c56b8}
 @media(max-width:1050px){.header-inner{gap:24px;padding-inline:4%}.desktop-nav{gap:18px}.header-actions{gap:14px}.rail-track{grid-auto-columns:clamp(190px,27vw,245px)}}
 @media(max-width:720px){
-.header-inner{min-height:68px;padding-inline:5%;gap:12px}.desktop-nav,.account-link{display:none}.header-actions{margin-left:auto}.header-cta{padding:10px 14px;font-size:10px}.mobile-menu{display:block}
+.header-inner{min-height:68px;padding-inline:5%;gap:12px}.brand-copy{display:none}.desktop-nav,.account-link{display:none}.header-actions{margin-left:auto}.header-cta{padding:10px 14px;font-size:10px}.mobile-menu{display:block}
 .stream-hero{min-height:min(730px,94svh);padding:125px 7% 100px;align-items:center}.stream-hero-image{background-position:58% center}
 .stream-hero-shade{background:linear-gradient(90deg,rgba(7,18,37,.91),rgba(7,18,37,.56) 58%,rgba(7,18,37,.2)),linear-gradient(0deg,#07162d 0%,rgba(7,18,37,.04) 60%)}
 .hero-kicker{margin-top:25px;font-size:8px}.stream-hero h1{font-size:clamp(49px,13vw,70px)}.stream-hero-copy{max-width:360px;font-size:13px}
