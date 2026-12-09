@@ -1,0 +1,36 @@
+name: Build iOS IPA
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies and build web bundle
+        run: npm install && npm run build
+      - name: Generate iOS native project
+        run: npx cap add ios
+      - name: Sync Capacitor
+        run: npx cap sync ios
+      - name: Build unsigned iOS archive
+        run: |
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos -archivePath "$RUNNER_TEMP/TinayeWayne.xcarchive" archive CODE_SIGNING_ALLOWED=NO
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$RUNNER_TEMP/TinayeWayne.xcarchive/Products/Applications/App.app" "$RUNNER_TEMP/ipa/Payload/"
+          cd "$RUNNER_TEMP/ipa"
+          zip -r "$GITHUB_WORKSPACE/Tinaye-Wayne-unsigned.ipa" Payload
+      - name: Publish IPA release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ios-unsigned-${{ github.run_number }}"
+          gh release create "$TAG" Tinaye-Wayne-unsigned.ipa --title "Tinaye Wayne iOS IPA (unsigned)" --notes "Unsigned IPA for advanced sideloading workflows. Normal iPhone installation requires Apple signing and provisioning. Not a generally installable signed release."
