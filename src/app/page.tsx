@@ -55,7 +55,7 @@ const sections = [
   },
 ];
 
-function CollectionSection({ section, index }: { section: (typeof sections)[number]; index: number }) {
+function CollectionSection({ section }: { section: (typeof sections)[number] }) {
   return (
     <section className={`discovery-section discovery-${section.layout}`}>
       <div className="discovery-heading">
@@ -104,7 +104,7 @@ export default function HomePage() {
           <Link href="/watch" className="section-link">Browse everything <span>→</span></Link>
         </section>
 
-        <CollectionSection section={sections[0]} index={0} />
+        <CollectionSection section={sections[0]} />
         <section className="live-feature">
           <div className="live-feature-image" aria-hidden="true" />
           <div className="live-feature-copy">
@@ -114,13 +114,13 @@ export default function HomePage() {
             <div className="live-feature-actions"><Link href="/live" className="stream-button stream-button-primary">Explore live streams <span>→</span></Link><span className="live-note">In-person events too</span></div>
           </div>
         </section>
-        <CollectionSection section={sections[1]} index={1} />
-        <CollectionSection section={sections[2]} index={2} />
+        <CollectionSection section={sections[1]} />
+        <CollectionSection section={sections[2]} />
         <section className="creator-callout">
           <div><span className="section-eyebrow">HAVE SOMETHING TO SHARE?</span><h2>Your story belongs<br />on this screen.</h2><p>Films, episodes, skits and live shows — a home for every format.</p></div>
           <Link href="/account" className="creator-callout-link">Explore creator access <span>↗</span></Link>
         </section>
-        <CollectionSection section={sections[3]} index={3} />
+        <CollectionSection section={sections[3]} />
         <section className="format-section">
           <div className="discovery-heading"><div><span className="section-eyebrow">HOW DO YOU WANT TO WATCH?</span><h2>Choose your format</h2><p>Pick a format and find something that fits the moment.</p></div></div>
           <div className="format-grid">
