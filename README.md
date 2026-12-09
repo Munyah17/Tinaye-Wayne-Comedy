@@ -1,35 +1,59 @@
 # Tinaye Wayne Entertainment
 
-A single-owner entertainment platform centred around Tinaye Wayne's multi-arts career and personal brand. The catalogue spans comedy, acting, films, series, short-form productions, stories and hosted live experiences. Guest performers and event organisers are managed centrally by Tinaye's team; they do not receive platform dashboards or vendor accounts.
+Single-brand entertainment platform centred on Tinaye Wayne's multi-arts career: comedy, acting, films, series, short-form productions, stories and hosted live experiences. Guest performers and external event organisers are managed centrally by Tinaye's team; they are not vendors and do not receive platform dashboards.
 
-## Applications
-- Web: Next.js App Router, React 19 and TypeScript (src/)
-- Mobile: Expo + React Native + Expo Router (apps/mobile/)
-- Hosting: Vercel for web
-- Database/auth: Supabase PostgreSQL and Supabase Auth (shared integration planned)
-- Payments: Paynow (planned)
+## One shared application
 
-The native application is a separate Expo project, not a React Native + Vite app. Video delivery and livestreaming will use a provider-neutral adapter; Supabase Storage is not a transcoding or livestream service.
+- **UI:** React Native components with React Native Web
+- **Web tooling:** Vite + TypeScript
+- **Native packaging:** Capacitor for Android and iOS
+- **Backend:** Supabase PostgreSQL, Auth and Storage (shared integration)
+- **Web hosting:** Vercel, serving the Vite `dist/` directory
 
-## Local development
-Web: Node.js 22+, npm install, configure .env.local, then npm run dev.
-Mobile: cd apps/mobile && npm install && npx expo start.
+The application is intentionally a single React Native component tree. Vite bundles it for browsers; Capacitor packages that same bundle inside native Android and iOS shells. This avoids maintaining a separate Expo UI and a separate web UI.
 
-## Native installers
-The EAS configuration supports an Android preview APK and an iOS preview IPA. See apps/mobile/README.md. Initialise the Expo project, commit its EAS project ID, configure signing credentials and add the EXPO_TOKEN GitHub Actions secret. Then run Build mobile installers from GitHub Actions.
+## Development
 
-The Android APK is published to public/downloads/tinaye-wayne-latest.apk; /apps is the download information page. The iOS IPA is attached to the corresponding GitHub Release. A signed IPA is not universally installable: device provisioning and a valid signing/distribution method are required.
+```bash
+npm install
+npm run dev
+```
 
-## Quality checks
-- npm run lint
-- npm run typecheck
-- npm run build
-- cd apps/mobile && npm install && npm run typecheck
+Production web build:
 
-## Project conventions
-- The only working branch is main; do not create additional branches.
-- Never commit credentials or service-role/payment secrets.
-- Database changes must be versioned in supabase/migrations with RLS enabled.
-- Enforce permissions and entitlements on the server.
-- Demo fixtures and simulated actions are allowed during product review but must never be represented as real payments.
-- This is a single-brand application. Guest performers and hosted event organisers are managed records, not platform users or vendors.
+```bash
+npm run typecheck
+npm run build
+```
+
+## Native projects
+
+Android and iOS native projects are generated from the shared web bundle:
+
+```bash
+npm run build
+npx cap add android
+npx cap sync android
+npx cap open android
+```
+
+For iOS on macOS:
+
+```bash
+npm run build
+npx cap add ios
+npx cap sync ios
+npx cap open ios
+```
+
+GitHub Actions workflow **Build Android APK** creates an installable debug APK and publishes it to `public/downloads/tinaye-wayne-latest.apk`. Trigger it manually from Actions. The public download page is `/apps`.
+
+The iOS build requires macOS/Xcode. An unsigned IPA can be generated for specialist sideloading workflows, but ordinary iPhone installation requires valid Apple signing and provisioning. A jailbroken device may support additional installation methods; this is device- and iOS-version-dependent.
+
+## Product conventions
+
+- Only use the `main` branch.
+- Never commit secrets or signing credentials.
+- Guest performers are centrally managed collaborators, not platform users or vendors.
+- Demo catalogue data and simulated actions remain clearly labelled until real Supabase services and payment providers are connected.
+- Enforce access control and entitlements on the backend; never trust client-side role flags.
