@@ -1,69 +1,38 @@
-name: Build mobile installers
-
+name: Build Android APK
 on:
   workflow_dispatch:
-    inputs:
-      platform:
-        description: Which native installer to build
-        required: true
-        type: choice
-        options:
-          - android
-          - ios
-          - all
-        default: android
-
 permissions:
   contents: write
-
 jobs:
-  build:
+  android:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out main
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install EAS CLI
-        run: npm install --global eas-cli
-      - name: Build Android APK
-        if: inputs.platform == 'android' || inputs.platform == 'all'
-        working-directory: apps/mobile
-        env:
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install dependencies and build Vite bundle
+        run: npm install && npm run build
+      - name: Generate Android native project
+        run: npx cap add android
+      - name: Sync Capacitor
+        run: npx cap sync android
+      - name: Build installable debug APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug
+      - name: Stage APK for direct download
         run: |
-          test -n "$EXPO_TOKEN" || (echo "Add EXPO_TOKEN to repository Actions secrets." && exit 1)
-          eas build --platform android --profile preview --non-interactive --wait --json > android-build.json
-          URL=$(jq -r 'if type == "array" then .[0].artifacts.buildUrl else .artifacts.buildUrl end' android-build.json)
-          test "$URL" != "null" && test -n "$URL"
-          mkdir -p ../../public/downloads
-          curl -fL "$URL" -o ../../public/downloads/tinaye-wayne-latest.apk
-          file ../../public/downloads/tinaye-wayne-latest.apk | grep -qi 'zip archive'
-      - name: Publish Android APK to main
-        if: inputs.platform == 'android' || inputs.platform == 'all'
+          mkdir -p public/downloads
+          cp android/app/build/outputs/apk/debug/app-debug.apk public/downloads/tinaye-wayne-latest.apk
+      - name: Commit APK to main
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/downloads/tinaye-wayne-latest.apk
-          git diff --cached --quiet || (git commit -m "Publish latest Android APK" && git push origin HEAD:main)
-      - name: Build iOS IPA
-        if: inputs.platform == 'ios' || inputs.platform == 'all'
-        working-directory: apps/mobile
-        env:
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-        run: |
-          eas build --platform ios --profile preview --non-interactive --wait --json > ios-build.json
-          URL=$(jq -r 'if type == "array" then .[0].artifacts.buildUrl else .artifacts.buildUrl end' ios-build.json)
-          test "$URL" != "null" && test -n "$URL"
-          curl -fL "$URL" -o ../../Tinaye-Wayne.ipa
-      - name: Publish iOS IPA release asset
-        if: inputs.platform == 'ios' || inputs.platform == 'all'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TAG="mobile-build-${{ github.run_number }}"
-          gh release create "$TAG" Tinaye-Wayne.ipa --title "Tinaye Wayne iOS build ${{ github.run_number }}" --notes "Signed iOS preview build. Installation depends on the configured Apple signing and provisioning profile."
+          git diff --cached --quiet || (git commit -m "Publish Android APK installer" && git push origin HEAD:main)
