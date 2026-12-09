@@ -53,6 +53,19 @@ const sections = [
       { title: "Tinaye Wayne", detail: "Featured creator", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=85", href: "/comedians", tag: "FEATURED" },
     ],
   },
+  {
+    id: "extras",
+    eyebrow: "MORE TO EXPLORE",
+    title: "A little more behind the scenes",
+    description: "Interviews, making-of features, replays and special moments beyond the main releases.",
+    layout: "feature-grid",
+    items: [
+      { title: "Creator interviews", detail: "Get to know the people on screen", image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85", href: "/stories", tag: "INTERVIEWS" },
+      { title: "Making of", detail: "See how each production comes together", image: "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=800&q=85", href: "/stories", tag: "BEHIND THE SCENES" },
+      { title: "Recorded live", detail: "Catch up on selected broadcasts", image: "https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=85", href: "/live", tag: "REPLAYS" },
+      { title: "In-person events", detail: "Find an experience near you", image: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=85", href: "/events", tag: "ON LOCATION" },
+    ],
+  },
 ];
 
 function CollectionSection({ section }: { section: (typeof sections)[number] }) {
