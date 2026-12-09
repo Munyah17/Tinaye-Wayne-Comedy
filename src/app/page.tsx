@@ -76,7 +76,7 @@ function CollectionSection({ section }: { section: (typeof sections)[number] }) 
         <Link href={section.id === "films" ? "/films" : section.id === "series" ? "/series" : section.id === "shorts" ? "/shorts" : "/watch"} className="section-link">Explore <span>→</span></Link>
       </div>
       <div className="discovery-grid">
-        {section.items.map((item, itemIndex) => (
+        {section.items.map((item) => (
           <Link href={item.href} className="discovery-card" key={item.title}>
             <div className="discovery-image" style={{ backgroundImage: `url("${item.image}")` }}>
               <span className="discovery-tag">{item.tag}</span>
@@ -129,11 +129,8 @@ export default function HomePage() {
         </section>
         <CollectionSection section={sections[1]} />
         <CollectionSection section={sections[2]} />
-        <section className="creator-callout">
-          <div><span className="section-eyebrow">HAVE SOMETHING TO SHARE?</span><h2>Your story belongs<br />on this screen.</h2><p>Films, episodes, skits and live shows — a home for every format.</p></div>
-          <Link href="/account" className="creator-callout-link">Explore creator access <span>↗</span></Link>
-        </section>
         <CollectionSection section={sections[3]} />
+        <CollectionSection section={sections[4]} />
         <section className="format-section">
           <div className="discovery-heading"><div><span className="section-eyebrow">HOW DO YOU WANT TO WATCH?</span><h2>Choose your format</h2><p>Pick a format and find something that fits the moment.</p></div></div>
           <div className="format-grid">
