@@ -10,8 +10,8 @@ export const dynamic = "force-dynamic";
 
 const links = [
   { href: "/admin", label: "Overview", mark: "⌂" },
-  { href: "/admin/content", label: "Video & content", mark: "▶" },
-  { href: "/admin/events", label: "Events & tickets", mark: "⌑" },
+  { href: "/admin/content", label: "Films, series & video", mark: "▶" },
+  { href: "/admin/events", label: "In-person events", mark: "⌑" },
   { href: "/admin/orders", label: "Orders & payments", mark: "＄" },
   { href: "/admin/customers", label: "Customers", mark: "♙" },
   { href: "/admin/settings", label: "Platform settings", mark: "⚙" },
