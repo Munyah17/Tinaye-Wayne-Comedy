@@ -4,10 +4,10 @@ import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Tinaye Wayne Comedy", template: "%s | Tinaye Wayne Comedy" },
-  description: "Your home for Zimbabwean comedy. Watch stand-up, sketches, short videos and more with Tinaye Wayne.",
+  description: "Films, series, short videos and live broadcasts from Zimbabwean creators.",
   applicationName: "Tinaye Wayne Comedy",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  openGraph: { type: "website", siteName: "Tinaye Wayne Comedy", title: "Tinaye Wayne Comedy", description: "Your home for Zimbabwean comedy." },
+  openGraph: { type: "website", siteName: "Tinaye Wayne Comedy", title: "Tinaye Wayne Comedy", description: "Films, series, short videos and live broadcasts from Zimbabwean creators." },
 };
 export const viewport: Viewport = { themeColor: "#071225", colorScheme: "dark" };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
