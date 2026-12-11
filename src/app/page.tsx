@@ -10,7 +10,7 @@ const collections:Collection[]=[
 {title:"The Big Decision",meta:"Short film · 18 min",image:photo("photo-1478720568477-152d9b164e26"),href:"/films"},
 {title:"Off Camera",meta:"Behind the scenes",image:photo("photo-1492619375914-88005aa9e8fb"),href:"/stories"},
 {title:"The Interview",meta:"Conversation · 32 min",image:photo("photo-1516321318423-f06f85e504b3"),href:"/stories"}]},
-{id:"originals",eyebrow:"MADE BY TINAYE",title:"Tinaye Wayne originals",copy:"Original productions, signature characters and exclusive releases.",href:"/watch",items:[
+{id:"originals",eyebrow:"TINAYE'S ORIGINALS",title:"Tinaye Wayne originals",copy:"Original productions, signature characters and exclusive releases.",href:"/watch",items:[
 {title:"The Main Character",meta:"Original series",image:photo("photo-1516280440614-37939bbacd81"),href:"/series",badge:"ORIGINAL"},
 {title:"After the Applause",meta:"Comedy special",image:photo("photo-1503095396549-807759245b35"),href:"/films"},
 {title:"Room for One More",meta:"Short film",image:photo("photo-1489599849927-2ee91cede3ba"),href:"/films"},
@@ -22,7 +22,7 @@ const collections:Collection[]=[
 {title:"No Filter",meta:"Comedy sketches",image:photo("photo-1527224857830-43a7acc85260"),href:"/shorts"},
 {title:"Just One More Story",meta:"Stand-up · 21 min",image:photo("photo-1516280440614-37939bbacd81"),href:"/films"},
 {title:"The Misunderstanding",meta:"Sketch · 5 min",image:photo("photo-1528605248644-14dd04022da1"),href:"/shorts"}]},
-{id:"acting",eyebrow:"A DIFFERENT SIDE OF THE STORY",title:"Films & acting",copy:"Characters, dramatic performances and stories made for the screen.",href:"/films",items:[
+{id:"acting",eyebrow:"A DIFFERENT SIDE OF THE STORY",title:"TV Shows",copy:"Characters, dramatic performances and stories made for the screen.",href:"/films",items:[
 {title:"The Last Chapter",meta:"Drama · Feature",image:photo("photo-1478720568477-152d9b164e26"),href:"/films"},
 {title:"Crossroads",meta:"Short film · 19 min",image:photo("photo-1489599849927-2ee91cede3ba"),href:"/films"},
 {title:"The New Arrival",meta:"Series · Episode 1",image:photo("photo-1521737711867-e3b97375f902"),href:"/series"},
@@ -59,12 +59,11 @@ function Collection({collection}:{collection:Collection}){
 export default function HomePage(){
  return <div className="stream-home">
   <section className="stream-hero"><div className="stream-hero-image" aria-hidden="true"/><div className="stream-hero-shade" aria-hidden="true"/><div className="stream-hero-content">
-   <span className="hero-eyebrow"><span className="hero-eyebrow-line"/> TINAYE WAYNE</span><p className="hero-kicker">ONE PERSONALITY. MANY EXPRESSIONS.</p><h1>More than<br/><span>one kind of story.</span></h1><p className="stream-hero-copy">Comedy, acting, films, series and original productions. Step into the world of Tinaye Wayne.</p>
-   <div className="stream-hero-actions"><Link className="stream-button stream-button-primary" href="/watch"><span>▶</span> Explore the library</Link><Link className="stream-button stream-button-secondary" href="/stories">Discover Tinaye</Link></div><div className="hero-footnote"><span className="hero-footnote-dot"/> THE WORLD OF TINAYE WAYNE</div>
+   <span className="hero-eyebrow"><span className="hero-eyebrow-line"/> TINAYE WAYNE</span><p className="hero-kicker">More Than One Way to Entertain.</p><h1>More than<br/><span>one kind of story.</span></h1><p className="stream-hero-copy">Comedy, acting, films, series and original productions. Step into the world of Tinaye Wayne.</p>
+   <div className="stream-hero-actions"><Link className="stream-button stream-button-primary" href="/watch"><span>▶</span> Explore the library</Link><Link className="stream-button stream-button-secondary" href="/stories">Discover Tinaye</Link></div><div className="hero-footnote"><span className="hero-footnote-dot"/> GET TO KNOW TINAYE</div>
   </div><div className="hero-bottom-fade"/></section>
   <div className="stream-content">
-   <section className="welcome-strip"><div><span className="section-eyebrow">WELCOME TO MY WORLD</span><h2>One name. Many ways to entertain.</h2><p>Watch a film, follow a series, catch a quick skit or get a little closer to the person behind the performances.</p></div><Link href="/watch" className="section-link">Browse everything <span>→</span></Link></section>
    {collections.map(collection=><Collection key={collection.id} collection={collection}/>)}
-   <section className="live-feature"><div className="live-feature-image" aria-hidden="true"/><div className="live-feature-copy"><span className="live-pill"><i/> LIVE EXPERIENCES</span><h2>Some moments<br/><span>are better together.</span></h2><p>Join a livestream, book a seat at a show or discover an experience hosted by Tinaye and his guests.</p><div className="live-feature-actions"><Link href="/live" className="stream-button stream-button-primary">Explore live experiences <span>→</span></Link><span className="live-note">Online and in person</span></div></div></section>
+   <section className="live-feature"><div className="live-feature-image" aria-hidden="true"/><div className="live-feature-copy"><span className="live-pill"><i/> LIVE EXPERIENCES</span><h2>Be There When<br/><span>It Happens.</span></h2><p>Catch Tinaye live, find your next show or join an experience from wherever you are.</p><div className="live-feature-actions"><Link href="/live" className="stream-button stream-button-primary">Discover What’s On <span>→</span></Link><span className="live-note">Online and in person</span></div></div></section>
   </div></div>;
 }
