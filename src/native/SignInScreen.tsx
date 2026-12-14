@@ -32,7 +32,7 @@ export function SignInScreen() {
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Something went wrong. Please try again."); }
     finally { setBusy(false); }
   }
-  return <ScrollView style={styles.page} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+  return <ScrollView style={styles.page} contentContainerStyle={[styles.content,{paddingBottom:90}]} keyboardShouldPersistTaps="handled">
     <View style={styles.panel}>
       <Link to="/" style={styles.back}>← Back to the show</Link>
       <Text style={styles.eyebrow}>YOUR TINAYE WAYNE ACCOUNT</Text>
