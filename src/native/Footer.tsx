@@ -14,7 +14,7 @@ export function Footer(){
  return <View style={s.footer}>
   <View style={[s.top,compact&&s.topCompact]}>
    <View style={s.brandCol}>
-    <Text style={s.brand}>TINAYE <Text style={{color:"#9fc2ff"}}>WAYNE</Text></Text>
+    <Text style={s.brand}>TINAYE <Text style={{color:"#b0cffc"}}>WAYNE</Text></Text>
     <Text style={s.tag}>Comedy, films, series and live experiences. From Zimbabwe to the world.</Text>
    </View>
    <View style={[s.cols,compact&&{gap:28}]}>
@@ -28,16 +28,16 @@ export function Footer(){
 }
 
 const s:any=StyleSheet.create({
- footer:{marginTop:50,paddingHorizontal:"7%",paddingTop:45,paddingBottom:30,borderTopWidth:1,borderColor:"#213653",backgroundColor:"#081a31"},
+ footer:{marginTop:50,paddingHorizontal:"7%",paddingTop:45,paddingBottom:30,borderTopWidth:1,borderColor:"#4166d8",backgroundColor:"#17328c"},
  top:{flexDirection:"row",gap:60,flexWrap:"wrap"} as any,
  topCompact:{flexDirection:"column",gap:30},
  brandCol:{maxWidth:270,gap:12},
  brand:{color:"#fff",fontSize:14,fontWeight:"900",letterSpacing:2},
- tag:{color:"#8294ad",fontSize:11,lineHeight:18},
+ tag:{color:"#b0c0ea",fontSize:11,lineHeight:18},
  cols:{flexDirection:"row",gap:55,flexWrap:"wrap"} as any,
  col:{gap:11,minWidth:110},
- heading:{color:"#8eb9ff",fontSize:9,fontWeight:"900",letterSpacing:2},
- link:{color:"#a9caff",fontSize:11,textDecorationLine:"none"},
- bottom:{marginTop:35,paddingTop:20,borderTopWidth:1,borderColor:"#213653"},
- copy:{color:"#8294ad",fontSize:10}
+ heading:{color:"#a5c6ff",fontSize:9,fontWeight:"900",letterSpacing:2},
+ link:{color:"#aecffe",fontSize:11,textDecorationLine:"none"},
+ bottom:{marginTop:35,paddingTop:20,borderTopWidth:1,borderColor:"#4166d8"},
+ copy:{color:"#b0c0ea",fontSize:10}
 });
