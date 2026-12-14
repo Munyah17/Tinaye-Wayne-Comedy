@@ -2,6 +2,7 @@ import React from "react";
 import { ImageBackground, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { Link, useNavigate } from "react-router-dom";
 import type { CatalogPageData } from "./catalog";
+import { Footer } from "./Footer";
 
 export function CatalogPage({ page }: { page: CatalogPageData }) {
   const { width } = useWindowDimensions();
@@ -45,10 +46,7 @@ export function CatalogPage({ page }: { page: CatalogPageData }) {
           </View>
           <Link to={page.href} style={styles.action}>{page.action}  ↗</Link>
         </View>
-        <View style={styles.footer}>
-          <Text style={styles.brand}>TINAYE WAYNE</Text>
-          <Text style={styles.footerCopy}>Films, series and live experiences. Zimbabwe to the world.</Text>
-        </View>
+        <Footer />
       </View>
     </ScrollView>
   );
@@ -78,7 +76,4 @@ const styles: any = {
   noteTitle: { color: "#10213b", fontSize: 20, fontWeight: "900", marginTop: 8 },
   noteCopy: { color: "#718198", fontSize: 11, lineHeight: 18, marginTop: 5, maxWidth: 600 },
   action: { color: "#fff", backgroundColor: "#2868d7", paddingTop: 13, paddingBottom: 13, paddingLeft: 16, paddingRight: 16, borderRadius: 24, overflow: "hidden", fontSize: 10, fontWeight: "900", textDecorationLine: "none" },
-  footer: { paddingTop: 30, marginTop: 35, borderTopWidth: 1, borderColor: "#e2e9f2" },
-  brand: { color: "#172b48", fontSize: 12, fontWeight: "900", letterSpacing: 2 },
-  footerCopy: { color: "#7a899e", fontSize: 10, marginTop: 8 }
 };
