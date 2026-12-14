@@ -9,7 +9,8 @@ export function CatalogPage({ page }: { page: CatalogPageData }) {
   const compact = width < 760;
   const gap = compact ? 11 : 18;
   const side = compact ? 40 : width * 0.12;
-  const columns = compact ? 2 : 4;\n  const cardWidth = Math.max(130, Math.min(310, (width - side - gap * (columns - 1)) / columns));
+  const columns = compact ? 2 : 4;
+  const cardWidth = Math.max(130, Math.min(310, (width - side - gap * (columns - 1)) / columns));
   return (
     <ScrollView style={styles.page} contentContainerStyle={{paddingBottom:85}} showsVerticalScrollIndicator={false}>
       <ImageBackground source={{ uri: page.image }} style={[styles.hero, { minHeight: compact ? 430 : 500 }]} resizeMode="cover">
