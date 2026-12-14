@@ -1,5 +1,5 @@
 import React from "react";
-import { ImageBackground, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { ImageBackground, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { Link, useNavigate } from "react-router-dom";
 import type { CatalogPageData } from "./catalog";
 
@@ -56,7 +56,7 @@ export function CatalogPage({ page }: { page: CatalogPageData }) {
 const styles: any = {
   page: { flex: 1, backgroundColor: "#f5f8fd" },
   hero: { justifyContent: "flex-end", backgroundColor: "#0b1d39", overflow: "hidden" },
-  heroShade: { ...require("react-native").StyleSheet.absoluteFillObject, backgroundColor: "rgba(5,17,36,.76)" },
+  heroShade: { ...StyleSheet.absoluteFillObject, backgroundColor: "rgba(5,17,36,.76)" },
   heroContent: { paddingTop: 115, paddingBottom: 65, maxWidth: 850 },
   eyebrow: { color: "#8fb8ff", fontSize: 9, fontWeight: "900", letterSpacing: 2 },
   heroTitle: { color: "#fff", fontWeight: "900", letterSpacing: -2, marginTop: 17, maxWidth: 680 },
