@@ -32,11 +32,11 @@ const s:any=StyleSheet.create({
  top:{flexDirection:"row",gap:60,flexWrap:"wrap"} as any,
  topCompact:{flexDirection:"column",gap:30},
  brandCol:{maxWidth:270,gap:12},
- brand:{color:"#fff",fontSize:14,fontWeight:"900",letterSpacing:2},
+ brand:{color:"#fff",fontSize:14,fontWeight:"500",letterSpacing:2},
  tag:{color:"#b0c0ea",fontSize:11,lineHeight:18},
  cols:{flexDirection:"row",gap:55,flexWrap:"wrap"} as any,
  col:{gap:11,minWidth:110},
- heading:{color:"#a5c6ff",fontSize:9,fontWeight:"900",letterSpacing:2},
+ heading:{color:"#a5c6ff",fontSize:9,fontWeight:"500",letterSpacing:2},
  link:{color:"#aecffe",fontSize:11,textDecorationLine:"none"},
  bottom:{marginTop:35,paddingTop:20,borderTopWidth:1,borderColor:"#4166d8"},
  copy:{color:"#b0c0ea",fontSize:10}
