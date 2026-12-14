@@ -8,9 +8,9 @@ export function CatalogPage({ page }: { page: CatalogPageData }) {
   const navigate = useNavigate();
   const compact = width < 760;
   const gap = compact ? 11 : 18;
-  const side = compact ? 40 : width * 0.12;
-  const columns = compact ? 2 : 4;
-  const cardWidth = Math.max(130, Math.min(310, (width - side - gap * (columns - 1)) / columns));
+  const inner = compact ? width - 40 : width * 0.86;
+  const columns = compact ? 2 : Math.max(4, Math.round(inner / 300));
+  const cardWidth = (inner - gap * (columns - 1)) / columns;
   return (
     <ScrollView style={styles.page} contentContainerStyle={{paddingBottom:85}} showsVerticalScrollIndicator={false}>
       <ImageBackground source={{ uri: page.image }} style={[styles.hero, { minHeight: compact ? 430 : 500 }]} resizeMode="cover">
@@ -25,9 +25,9 @@ export function CatalogPage({ page }: { page: CatalogPageData }) {
         <Text style={styles.sectionLabel}>DISCOVER</Text>
         <Text style={styles.heading}>{page.heading}</Text>
         <Text style={styles.intro}>{page.intro}</Text>
-        <View style={styles.grid}>
+        <View style={[styles.grid, { columnGap: gap, rowGap: compact ? 19 : 25 }]}>
           {page.items.map((item) => (
-            <Pressable key={item.title} onPress={() => navigate(item.href)} accessibilityRole="button" accessibilityLabel={item.title} style={({ pressed }: any) => [styles.card, { width: cardWidth, marginRight: gap, marginBottom: compact ? 19 : 25, opacity: pressed ? 0.84 : 1 }]}>
+            <Pressable key={item.title} onPress={() => navigate(item.href)} accessibilityRole="button" accessibilityLabel={item.title} style={({ pressed }: any) => [styles.card, { width: cardWidth, opacity: pressed ? 0.84 : 1 }]}>
               <ImageBackground source={{ uri: item.image }} style={[styles.cardImage, { height: cardWidth * (compact ? 0.76 : 0.66) }]} imageStyle={{ borderRadius: 12 }} resizeMode="cover">
                 <Text style={styles.tag}>{item.tag}</Text>
                 <View style={styles.arrow}><Text style={styles.arrowText}>↗</Text></View>
