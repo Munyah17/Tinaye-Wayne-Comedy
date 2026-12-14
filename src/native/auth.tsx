@@ -1,8 +1,9 @@
 import React, { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { createClient, type User } from "@supabase/supabase-js";
 
-const url = import.meta.env.VITE_SUPABASE_URL || import.meta.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const env = (import.meta as any).env as Record<string, string | undefined>;
+const url = env?.VITE_SUPABASE_URL || env?.NEXT_PUBLIC_SUPABASE_URL;
+const key = env?.VITE_SUPABASE_PUBLISHABLE_KEY || env?.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 export const supabase = url && key ? createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
 
 type AuthState = { user: User | null; loading: boolean; configured: boolean; signOut: () => Promise<void> };
