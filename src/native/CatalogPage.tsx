@@ -11,7 +11,7 @@ export function CatalogPage({ page }: { page: CatalogPageData }) {
   const side = compact ? 40 : width * 0.12;
   const cardWidth = Math.max(130, Math.min(310, (width - side - gap * 3) / 4));
   return (
-    <ScrollView style={styles.page} showsVerticalScrollIndicator={false}>
+    <ScrollView style={styles.page} contentContainerStyle={{paddingBottom:85}} showsVerticalScrollIndicator={false}>
       <ImageBackground source={{ uri: page.image }} style={[styles.hero, { minHeight: compact ? 430 : 500 }]} resizeMode="cover">
         <View style={styles.heroShade} />
         <View style={[styles.heroContent, { paddingHorizontal: compact ? 24 : "8%" }]}>
