@@ -16,3 +16,4 @@ ios/build
 *.mobileprovision
 *.cer
 *.p8
+tsconfig.tsbuildinfo
