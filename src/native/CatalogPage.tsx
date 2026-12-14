@@ -76,7 +76,7 @@ const styles: any = {
   note: { flexDirection: "row", alignItems: "center", gap: 18, backgroundColor: "#fff", borderWidth: 1, borderColor: "#e2e9f2", borderRadius: 16, padding: 22, marginTop: 12 },
   noteTitle: { color: "#10213b", fontSize: 20, fontWeight: "900", marginTop: 8 },
   noteCopy: { color: "#718198", fontSize: 11, lineHeight: 18, marginTop: 5, maxWidth: 600 },
-  action: { color: "#fff", backgroundColor: "#2868d7", paddingVertical: 13, paddingHorizontal: 16, borderRadius: 24, overflow: "hidden", fontSize: 10, fontWeight: "900", textDecorationLine: "none" },
+  action: { color: "#fff", backgroundColor: "#2868d7", paddingTop: 13, paddingBottom: 13, paddingLeft: 16, paddingRight: 16, borderRadius: 24, overflow: "hidden", fontSize: 10, fontWeight: "900", textDecorationLine: "none" },
   footer: { paddingTop: 30, marginTop: 35, borderTopWidth: 1, borderColor: "#e2e9f2" },
   brand: { color: "#172b48", fontSize: 12, fontWeight: "900", letterSpacing: 2 },
   footerCopy: { color: "#7a899e", fontSize: 10, marginTop: 8 }
