@@ -29,7 +29,7 @@ export function CatalogPage({ page }: { page: CatalogPageData }) {
         <View style={[styles.grid, { columnGap: gap, rowGap: compact ? 19 : 25 }]}>
           {page.items.map((item) => (
             <Pressable key={item.title} onPress={() => navigate(item.href)} accessibilityRole="button" accessibilityLabel={item.title} style={({ pressed }: any) => [styles.card, { width: cardWidth, opacity: pressed ? 0.84 : 1 }]}>
-              <ImageBackground source={{ uri: item.image }} style={[styles.cardImage, { height: cardWidth * (compact ? 0.76 : 0.66) }]} imageStyle={{ borderRadius: 12 }} resizeMode="cover">
+              <ImageBackground source={{ uri: item.image }} style={[styles.cardImage, { height: cardWidth * (compact ? 0.76 : 0.66) }]} imageStyle={{ borderRadius: 18 }} resizeMode="cover">
                 <Text style={styles.tag}>{item.tag}</Text>
                 <View style={styles.arrow}><Text style={styles.arrowText}>↗</Text></View>
               </ImageBackground>
