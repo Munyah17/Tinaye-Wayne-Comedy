@@ -14,14 +14,6 @@ export function CatalogPage({ page }: { page: CatalogPageData }) {
   const cardWidth = (inner - gap * (columns - 1)) / columns;
   return (
     <ScrollView style={styles.page} contentContainerStyle={{paddingBottom:85}} showsVerticalScrollIndicator={false}>
-      <ImageBackground source={{ uri: page.image }} style={[styles.hero, { minHeight: compact ? 430 : 500 }]} resizeMode="cover">
-        <View style={styles.heroShade} />
-        <View style={[styles.heroContent, { paddingHorizontal: compact ? 24 : "8%" }]}>
-          <Text style={styles.eyebrow}>{page.eyebrow}</Text>
-          <Text style={[styles.heroTitle, { fontSize: compact ? 43 : 64, lineHeight: compact ? 48 : 68 }]}>{page.title}</Text>
-          <Text style={styles.description}>{page.description}</Text>
-        </View>
-      </ImageBackground>
       <View style={[styles.body, { paddingHorizontal: compact ? 20 : "7%" }]}>
         <Text style={styles.sectionLabel}>DISCOVER</Text>
         <Text style={styles.heading}>{page.heading}</Text>

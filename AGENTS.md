@@ -8,6 +8,11 @@ audience; avoid framing features (including paid banner placements) as event/tou
 ## Workflow
 - Vite + react-native-web in `src/native/`; `npm run build`, deploys via push to `main` on Vercel.
 - Header logo renders `/logo.png` from `public/` with a text fallback — file still pending from user.
+- Payments: `/checkout?item=X&amount=N` screen talks to Vercel functions in `api/`
+  (`paynow-initiate`, `stripe-checkout`, `paynow-result`). Needs env vars
+  `PAYNOW_INTEGRATION_ID`, `PAYNOW_INTEGRATION_KEY`, `STRIPE_SECRET_KEY` (see `.env.example`);
+  endpoints return "not configured" until set. Mobile-chrome breakpoint is 1024px
+  (hamburger + bottom nav below it, desktop nav + footer above).
 
 ## Android build (local)
 
