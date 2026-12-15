@@ -7,7 +7,7 @@ import { Footer } from "./Footer";
 export function CatalogPage({ page }: { page: CatalogPageData }) {
   const { width } = useWindowDimensions();
   const navigate = useNavigate();
-  const compact = width < 760;
+  const compact = width < 1024;
   const gap = compact ? 11 : 18;
   const inner = compact ? width - 40 : width * 0.86;
   const columns = compact ? 2 : Math.max(4, Math.round(inner / 300));

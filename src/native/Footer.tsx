@@ -10,7 +10,7 @@ const groups:[string,[string,string][]][]=[
 
 export function Footer(){
  const {width}=useWindowDimensions();
- if(width<760)return null;
+ if(width<1024)return null;
  return <View style={s.footer}>
   <View style={s.top}>
    <View style={s.brandCol}>
