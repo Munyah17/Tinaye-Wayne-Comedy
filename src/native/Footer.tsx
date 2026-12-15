@@ -1,6 +1,7 @@
 import React from "react";
-import {StyleSheet,Text,View,useWindowDimensions} from "react-native";
+import {Image,StyleSheet,Text,View,useWindowDimensions} from "react-native";
 import {Link} from "react-router-dom";
+import {logoUrl} from "./logo";
 
 const groups:[string,[string,string][]][]=[
 ["EXPLORE",[["Watch","/watch"],["Films","/films"],["Series","/series"],["Stories","/stories"],["Live","/live"]]],
@@ -14,7 +15,7 @@ export function Footer(){
  return <View style={s.footer}>
   <View style={s.top}>
    <View style={s.brandCol}>
-    <Text style={s.brand}>TINAYE <Text style={{color:"#2f52d8"}}>WAYNE</Text></Text>
+    {logoUrl?<Image source={{uri:logoUrl}} style={s.logo} accessibilityLabel="Tinaye Wayne"/>:null}
     <Text style={s.tag}>Comedy, films, series and live experiences. From Zimbabwe to the world.</Text>
    </View>
    <View style={s.cols}>
@@ -32,6 +33,7 @@ const s:any=StyleSheet.create({
  top:{flexDirection:"row",gap:60,flexWrap:"wrap"} as any,
  brandCol:{maxWidth:270,gap:12},
  brand:{color:"#0f1f3d",fontSize:14,fontWeight:"500",letterSpacing:2},
+ logo:{width:150,height:40,resizeMode:"contain"},
  tag:{color:"#8a99b3",fontSize:11,lineHeight:18},
  cols:{flexDirection:"row",gap:55,flexWrap:"wrap"} as any,
  col:{gap:11,minWidth:110},
