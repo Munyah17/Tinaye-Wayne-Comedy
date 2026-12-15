@@ -10,14 +10,14 @@ const groups:[string,[string,string][]][]=[
 
 export function Footer(){
  const {width}=useWindowDimensions();
- const compact=width<760;
+ if(width<760)return null;
  return <View style={s.footer}>
-  <View style={[s.top,compact&&s.topCompact]}>
+  <View style={s.top}>
    <View style={s.brandCol}>
     <Text style={s.brand}>TINAYE <Text style={{color:"#2f52d8"}}>WAYNE</Text></Text>
     <Text style={s.tag}>Comedy, films, series and live experiences. From Zimbabwe to the world.</Text>
    </View>
-   <View style={[s.cols,compact&&{gap:28}]}>
+   <View style={s.cols}>
     {groups.map(([title,links])=><View key={title} style={s.col}><Text style={s.heading}>{title}</Text>{links.map(([label,path])=><Link key={path} to={path} style={s.link}>{label}</Link>)}</View>)}
    </View>
   </View>
@@ -30,7 +30,6 @@ export function Footer(){
 const s:any=StyleSheet.create({
  footer:{marginTop:50,paddingHorizontal:"7%",paddingTop:45,paddingBottom:30,borderTopWidth:1,borderColor:"#e2e9f2",backgroundColor:"#f8fafd"},
  top:{flexDirection:"row",gap:60,flexWrap:"wrap"} as any,
- topCompact:{flexDirection:"column",gap:30},
  brandCol:{maxWidth:270,gap:12},
  brand:{color:"#0f1f3d",fontSize:14,fontWeight:"500",letterSpacing:2},
  tag:{color:"#8a99b3",fontSize:11,lineHeight:18},
